@@ -1,85 +1,125 @@
-# Basalte Lab : la Ruche
+![Basalte Lab](assets/banniere.png)
 
-Une petite entreprise d'agents IA qui vit sur un PC de la maison. Neuf agents [Hermes](https://github.com/NousResearch/hermes-agent), chacun avec son nom, son métier, son caractère et son propre bot Discord. Ils se parlent, se confient du travail, et rendent compte au fondateur (le seul humain) sur un serveur Discord privé.
+<p align="center">![Licence MIT](https://img.shields.io/badge/licence-MIT-386BFF) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-00D9FF) ![Python](https://img.shields.io/badge/Python-3.11%2B-925CFF) ![IA 100 % locale](https://img.shields.io/badge/IA-100%25%20locale-111B2B)</p>
 
-Tout tourne en local avec Ollama : aucune IA payante, rien dans le cloud.
+<p align="center"><b>Neuf agents IA, chacun avec son métier, son caractère et son bot Discord, qui travaillent ensemble sans qu'on ait besoin d'intervenir.</b></p>
 
-![La Ruche](lab/da/png/planche-basalte-lab.png)
+---
 
-| Agent | Profil Hermes | Métier | Salon |
+## Sommaire
+- [La Ruche](#la-ruche)
+- [Ce qu'elle sait faire](#ce-quelle-sait-faire)
+- [Comment ça marche](#comment-ça-marche)
+- [Ce qu'il y a dans le dépôt](#ce-quil-y-a-dans-le-dépôt)
+- [Démarrage rapide](#démarrage-rapide)
+- [Documentation](#documentation)
+
+## La Ruche
+
+![La Ruche](assets/la-ruche.png)
+
+| Agent | Métier | Salon | En une phrase |
 |---|---|---|---|
-| Nestor | default | Chef de projet : répartit et suit les missions | #réunion |
-| Mentor | mentor | Bras droit et pote du fondateur | #général |
-| Athéna | architecte | Architecte et CTO | #architecture |
-| Héphaïstos | developpeur | Développeur | #dev |
-| Argos | securite | Sécurité et relecture | #sécurité-qa |
-| Talos | ecran | Écran et systèmes (le seul qui voit l'écran) | #écran-ops |
-| Dédale | designer | Design et direction artistique | #design |
-| Calliope | redacteur | Rédaction, comptes rendus | #rédaction |
-| Tirésias | chercheur | Recherche et veille (offres d'emploi chaque matin) | #recherche |
+| **Nestor** | Chef de projet | #réunion | Le doyen posé qui découpe, relance et tranche |
+| **Mentor** | Bras droit | #général | Le pote du fondateur, qui confie tout de suite le travail |
+| **Athéna** | Architecte et CTO | #architecture | Exigeante, elle pose les contraintes avant de dessiner |
+| **Héphaïstos** | Développeur | #dev | Le forgeron qui préfère montrer du code qui marche |
+| **Argos** | Sécurité et qualité | #sécurité-qa | Rien ne lui échappe, il dit non quand c'est risqué |
+| **Talos** | Écran et systèmes | #écran-ops | Le seul qui voit et clique à l'écran, laconique et fiable |
+| **Dédale** | Design | #design | L'artiste qui explore trois pistes et défend la sienne |
+| **Calliope** | Rédaction | #rédaction | La voix du Lab, comptes rendus et documentation |
+| **Tirésias** | Recherche | #recherche | Le veilleur, offres d'emploi chaque matin à 7 h |
+
+Le portrait complet de chacun : [docs/les-agents.md](docs/les-agents.md).
+
+## Ce qu'elle sait faire
+
+- 💬 **Répondre sur Discord** : Mentor répond dans #général sans qu'on le mentionne, chaque agent dans son salon.
+- 🗂️ **Se répartir le travail** sur le tableau de Hermes : Nestor découpe, chacun avance sur ses cartes **en même temps**, dans son coin.
+- 💡 **Transformer les idées en travail** : une idée devient une carte, Nestor l'arbitre à son pilotage, sans attendre le fondateur.
+- 🎙️ **Se réunir en vocal**, avec le fondateur ou en aparté entre agents ([basalte-salle](https://github.com/sfrayan/basalte-salle)).
+- ⏰ **Travailler seule** : rapport du matin, recherche d'offres, gardien du PC, pilotage de Nestor.
+- 🔒 **Demander l'accord** avant ce qui ne se rattrape pas : envoyer, supprimer, installer, changer un réglage.
 
 ## Comment ça marche
 
 ```mermaid
 flowchart TB
-  F([Fondateur]) -->|message ou mention| M[Mentor ou Nestor]
-  M -->|crée des cartes| K[(Kanban de Hermes)]
+  F([Fondateur]) -->|message, mission, idée| M[Mentor / Nestor]
+  M -->|cartes| K[(Kanban de Hermes)]
   K --> A1[Athéna] & A2[Héphaïstos] & A3[Dédale] & A4[Calliope] & A5[Tirésias]
-  A1 & A2 & A3 & A4 & A5 -->|résultat| N[Nestor relit]
-  N -->|livré, avec les fichiers| F
-  G[Gardien du PC, toutes les 30 min] -->|alertes| D[#gardien-pc]
+  A1 & A2 & A3 & A4 & A5 -->|livrables| P[dossier projets]
+  P --> R[Argos relit · Nestor vérifie]
+  R -->|annonce| F
+  A2 <-. aparté vocal .-> A1
 ```
 
-- **Une âme par agent.** `ame-commune.md` (les règles de tous) + `roles/<profil>.md` (son métier et sa personnalité : ce qu'il veut, ce qui l'agace, son défaut, ses relations avec les autres). `basalte.py ames` assemble les deux dans le `SOUL.md` de chaque profil.
-- **Ils agissent sans demander la permission.** Ils annoncent leur choix en une ligne et le font. Ils se confient le travail entre eux. Ils ne posent une question que s'ils sont vraiment bloqués.
-- **Mais jamais l'irréversible sans accord écrit** : rien n'est envoyé hors de la maison, rien n'est supprimé, aucun réglage n'est changé et rien n'est installé sans l'accord du fondateur. Une action refusée ne se contourne pas.
-- **Un bureau à eux.** Chaque agent travaille dans `%USERPROFILE%\Employe` (projets, sorties, carnets). Ailleurs, il demande.
-- **Des tâches planifiées** : rapport du matin (7 h 45), offres d'emploi par Tirésias (7 h), gardien du PC (toutes les 30 min, sans IA), et des tâches d'autonomie.
+Chaque agent est un profil de [Hermes Agent](https://github.com/NousResearch/hermes-agent) avec une âme (`ame-commune.md` + son rôle), son bot Discord et ses tâches planifiées. Les demandes d'IA passent par le contrôleur ([basalte-cluster](https://github.com/sfrayan/basalte-cluster)). Détails : [docs/fonctionnement.md](docs/fonctionnement.md).
 
-## Ce qu'il y a dedans
+## Ce qu'il y a dans le dépôt
 
-- `lab/` : la Ruche d'aujourd'hui.
-  - `equipe.json` : qui est qui (noms, rôles, couleurs, salons). Tout le reste en découle.
-  - `ame-commune.md` et `roles/` : les règles et la personnalité.
-  - `basalte.py` : `identites` (lit les tokens sans les afficher), `serveur` (salons, rôles, avatars, accueil), `brancher` (réglages Hermes et tâches), `ames`, `taches`, `avatars`.
-  - `monter-ruche.ps1` : crée les profils Hermes. `ajouter-tokens.ps1` : tu y colles toi-même les tokens des bots, ils restent sur ton PC.
-  - `jobhunter_lire.py` : lecture seule de Job Hunter pour les agents. `lire_salon.py`, `presentations.py`, `latence.py` : petits outils.
-  - `da/` : logo, bannière, avatars et portraits.
-- `employe/` : la première version (15/12), un seul « employé IA » avec son contrat de travail (`SOUL.md`), le rapport du matin et le gardien du PC (`gardien.py`).
-- `equipe/` : la deuxième version, 4 profils (chef, chercheur, rédacteur, écran), et la liste des applis que l'agent écran a le droit de toucher.
+```
+basalte-lab/
+├── ruche/                  ← le kit à copier sur le PC de l'IA
+│   ├── equipe.json         qui est qui : noms, rôles, couleurs, salons
+│   ├── ame-commune.md      les règles et la vie intérieure de tous
+│   ├── roles/              le métier et le caractère de chacun (9 fichiers)
+│   ├── basalte.py          monte le serveur Discord, branche Hermes, écrit les âmes, crée les tâches
+│   ├── aparte.py           demande un aparté vocal entre agents
+│   ├── monter-ruche.ps1    crée les profils Hermes
+│   ├── ajouter-tokens.ps1  tu y colles les tokens des bots (ils restent sur ton PC)
+│   ├── jobhunter_lire.py   lecture seule de Job Hunter pour les agents
+│   ├── lire_salon.py, presentations.py, latence.py
+│   └── da/                 logo, bannière, avatars, portraits
+├── historique/
+│   ├── v1-employe/         la première version : un seul « employé IA »
+│   └── v2-equipe/          la deuxième : une équipe de 4 profils
+├── docs/                   la documentation
+└── assets/                 les images du README
+```
 
-Les détails techniques et les commandes sont dans `lab/LISEZMOI.md`.
+## Démarrage rapide
 
-## Pour l'essayer
+```powershell
+# sur le PC de l'IA, avec Ollama et Hermes installés
+cd ruche
+.\monter-ruche.ps1                 # crée les profils
+.\ajouter-tokens.ps1               # colle les tokens des 9 bots
+python basalte.py identites         # repère les bots, prépare les invitations
+python basalte.py serveur <ID>      # monte le serveur Discord
+python basalte.py brancher          # règle Hermes et crée les tâches
+schtasks /Run /TN Hermes_Gateway    # démarre
+```
 
-Il te faut Windows, [Ollama](https://ollama.com) avec un modèle (un contexte de 64K minimum pour Hermes), Hermes, et un bot Discord par agent (créé sur le portail développeur de Discord).
+Le pas à pas complet : [docs/installation.md](docs/installation.md).
 
-1. Installe Hermes (`installer-hermes.ps1` dans [basalte-outils](https://github.com/sfrayan/basalte-outils)).
-2. Copie ce dépôt sur le PC de l'IA, puis lance `lab\monter-ruche.ps1`.
-3. Colle les tokens de tes bots avec `lab\ajouter-tokens.ps1`. Ne les mets jamais dans un fichier du dépôt.
-4. Lance `basalte.py identites`, `basalte.py serveur`, puis `basalte.py brancher`.
-5. Après chaque changement d'âme : `basalte.py ames`, puis `hermes -p <profil> sessions refresh-prompts` pour que la conversation en cours le voie.
+## Documentation
 
-## Limites connues
+| Page | Contenu |
+|---|---|
+| [Installation](docs/installation.md) | Du serveur Discord vide aux 9 bots en ligne |
+| [Fonctionnement](docs/fonctionnement.md) | Le cycle d'une idée, les coins, les apartés, une journée type, la mémoire |
+| [Les agents](docs/les-agents.md) | Le portrait de chacun : métier, caractère, envies, défaut |
+| [Réglages](docs/reglages.md) | `equipe.json`, les âmes, les listes de `basalte.py`, les `.env` |
+| [Garde-fous](docs/garde-fous.md) | Les règles absolues et ce qui reste au fondateur |
+| [Dépannage](docs/depannage.md) | Les problèmes déjà rencontrés et leur remède |
+| [Historique](docs/historique.md) | Employé, équipe, Ruche : les trois versions |
+| [Notes techniques](docs/notes-techniques.md) | Le carnet détaillé du kit et de la Salle |
 
-- Un seul modèle sur une seule carte : les agents attendent leur tour (plusieurs minutes quand tout le monde travaille). Le contrôleur ([basalte-cluster](https://github.com/sfrayan/basalte-cluster)) aide en ajoutant la carte du second PC.
-- Le modèle se trompe parfois (noms écorchés, lettres cyrilliques, brouillons au lieu de réponses) : Nestor relit avant d'annoncer.
-- Trop de recherches web d'un coup saturent le contexte : la consigne des offres est volontairement courte (3 ou 4 recherches).
-
-Rien de secret n'est dans ce dépôt : pas de token, pas d'identifiant Discord, pas de donnée perso. Les adresses dans les fichiers sont des exemples : `192.168.1.10` = le PC de l'IA (PC-NVIDIA), `192.168.1.20` = le second PC (PC-AMD). Remplace-les par les tiennes.
+> Les adresses dans les fichiers sont des exemples : `192.168.1.10` = le PC de l'IA (PC-NVIDIA), `192.168.1.20` = le second PC (PC-AMD). Aucun token, code, identifiant Discord ni donnée personnelle n'est dans ce dépôt.
 
 ## Les autres parties de Basalte
 
-| Dépôt | Ce que c'est |
-|---|---|
-| [basalte](https://github.com/sfrayan/basalte) | La carte de tout le projet : schéma, historique, par où commencer |
-| [basalte-lab](https://github.com/sfrayan/basalte-lab) | La Ruche : 9 agents Hermes, chacun son bot Discord |
-| [basalte-salle](https://github.com/sfrayan/basalte-salle) | La Salle : réunions vocales avec les agents sur Discord |
-| [basalte-cluster](https://github.com/sfrayan/basalte-cluster) | Le contrôleur d'IA : relais, page de contrôle, secours, mode jeu, fusion des 2 cartes |
-| [basalte-atelier](https://github.com/sfrayan/basalte-atelier) | L'Atelier : le poste de travail pour suivre et piloter les agents |
-| [basalte-outils](https://github.com/sfrayan/basalte-outils) | Les outils autour : accès à distance, installation, sauvegarde, déploiement |
-| [jobhunter](https://github.com/sfrayan/jobhunter) | Job Hunter : l'appli de recherche d'emploi, projet à part |
+| | Dépôt | Ce que c'est |
+|---|---|---|
+| 🗺️ | [basalte](https://github.com/sfrayan/basalte) | La carte du projet : architecture, matériel, historique |
+| 🐝 | [basalte-lab](https://github.com/sfrayan/basalte-lab) | La Ruche : 9 agents Hermes sur Discord |
+| 🎙️ | [basalte-salle](https://github.com/sfrayan/basalte-salle) | Les réunions vocales avec les agents |
+| ⚡ | [basalte-cluster](https://github.com/sfrayan/basalte-cluster) | Le contrôleur d'IA à deux PC |
+| 🛠️ | [basalte-atelier](https://github.com/sfrayan/basalte-atelier) | Le poste de travail pour suivre et piloter les agents |
+| 🧰 | [basalte-outils](https://github.com/sfrayan/basalte-outils) | Installation, accès, sauvegarde, déploiement |
+| 💼 | [jobhunter](https://github.com/sfrayan/jobhunter) | Job Hunter, l'appli de recherche d'emploi (projet à part) |
 
 ## Licence
 
-MIT
+[MIT](LICENSE)
