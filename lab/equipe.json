@@ -1,0 +1,61 @@
+{
+  "entreprise": "Basalte Lab",
+  "equipe": "la Ruche",
+  "slogan": "Think Local. Build Autonomous.",
+  "devise": "AUTONOMOUS ENGINEERING • LOCAL INTELLIGENCE • SYSTEMS",
+  "couleurs": {
+    "midnight": "#090D14",
+    "navy": "#111B2B",
+    "cyan": "#00D9FF",
+    "bleu": "#386BFF",
+    "violet": "#925CFF",
+    "titane": "#DCE5F0"
+  },
+  "agents": [
+    {
+      "profil": "default", "nom": "Nestor", "pseudo": "Nestor", "titre": "Chef de projet", "groupe": "Direction",
+      "accent": "#925CFF", "visiere": "T", "glyphe": "flux", "salon": "réunion",
+      "casquettes": ["Product Owner", "Product Manager", "Project Manager", "Scrum Master", "Business Analyst", "Release Manager", "Technical Program Manager"]
+    },
+    {
+      "profil": "mentor", "nom": "Mentor", "pseudo": "Mentor", "titre": "Bras droit", "groupe": "Direction",
+      "accent": "#00D9FF", "visiere": "yeux", "glyphe": "bulle", "salon": "général",
+      "casquettes": ["Bras droit du fondateur", "Confident", "Coach", "Relais avec l'équipe"]
+    },
+    {
+      "profil": "architecte", "nom": "Athéna", "pseudo": "Athena", "titre": "Architecte & CTO", "groupe": "Direction",
+      "accent": "#925CFF", "visiere": "bande", "glyphe": "chouette", "salon": "architecture",
+      "casquettes": ["CTO", "Software Architect", "Tech Lead", "Engineering Manager", "AI / LLM / Agent Engineer", "Code Reviewer"]
+    },
+    {
+      "profil": "developpeur", "nom": "Héphaïstos", "pseudo": "Hephaistos", "titre": "Développeur", "groupe": "Ingénierie",
+      "accent": "#386BFF", "visiere": "fente", "glyphe": "code", "salon": "dev",
+      "casquettes": ["Backend", "Frontend", "Full-Stack", "Mobile", "API & intégration", "Data Engineer", "DBA", "DevOps / CI-CD / Git", "Game Dev", "Refactoring"]
+    },
+    {
+      "profil": "securite", "nom": "Argos", "pseudo": "Argos", "titre": "Sécurité & QA", "groupe": "Ingénierie",
+      "accent": "#00D9FF", "visiere": "oeil", "glyphe": "bouclier", "salon": "sécurité-qa",
+      "casquettes": ["Cybersécurité", "AppSec", "QA & tests", "Performance", "Privacy & conformité", "Revue de code sécurité"]
+    },
+    {
+      "profil": "ecran", "nom": "Talos", "pseudo": "Talos", "titre": "Écran & systèmes", "groupe": "Ingénierie",
+      "accent": "#386BFF", "visiere": "mono", "glyphe": "curseur", "salon": "écran-ops",
+      "casquettes": ["Computer use", "SysAdmin", "SRE & supervision", "Observability", "Support", "Incident response"]
+    },
+    {
+      "profil": "designer", "nom": "Dédale", "pseudo": "Dedale", "titre": "Design & DA", "groupe": "Création & Savoir",
+      "accent": "#925CFF", "visiere": "carres", "glyphe": "labyrinthe", "salon": "design",
+      "casquettes": ["UI/UX Designer", "UX Researcher", "Direction artistique", "Technical Artist", "Accessibilité"]
+    },
+    {
+      "profil": "redacteur", "nom": "Calliope", "pseudo": "Calliope", "titre": "Rédaction & CM", "groupe": "Création & Savoir",
+      "accent": "#00D9FF", "visiere": "oblique", "glyphe": "plume", "salon": "rédaction",
+      "casquettes": ["Technical Writer", "Documentation", "UX Writer", "Community manager", "Developer Advocate", "Localisation"]
+    },
+    {
+      "profil": "chercheur", "nom": "Tirésias", "pseudo": "Tiresias", "titre": "Recherche & data", "groupe": "Création & Savoir",
+      "accent": "#386BFF", "visiere": "scan", "glyphe": "loupe", "salon": "recherche",
+      "casquettes": ["Veille", "Business Analyst", "Data Scientist", "Études de marché", "FinOps", "Offres d'emploi"]
+    }
+  ]
+}
