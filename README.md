@@ -1,6 +1,6 @@
 ![Basalte Lab](assets/banniere.png)
 
-<p align="center">![Licence MIT](https://img.shields.io/badge/licence-MIT-386BFF) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-00D9FF) ![Python](https://img.shields.io/badge/Python-3.11%2B-925CFF) ![IA 100 % locale](https://img.shields.io/badge/IA-100%25%20locale-111B2B)</p>
+<p align="center"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-386BFF"> <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-00D9FF"> <img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-925CFF"> <img alt="IA 100 % locale" src="https://img.shields.io/badge/IA-100%25%20locale-111B2B"></p>
 
 <p align="center"><b>Neuf agents IA, chacun avec son métier, son caractère et son bot Discord, qui travaillent ensemble sans qu'on ait besoin d'intervenir.</b></p>
 
