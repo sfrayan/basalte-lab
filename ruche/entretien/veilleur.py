@@ -36,7 +36,8 @@ ETAT = BUREAU / "notes" / "veilleur.json"
 PILOTAGE = "Pilotage de la Ruche"
 NOMS = {"default": "Nestor", "mentor": "Mentor", "architecte": "Athéna", "developpeur": "Héphaïstos",
         "securite": "Argos", "ecran": "Talos", "designer": "Dédale", "redacteur": "Calliope", "chercheur": "Tirésias"}
-PANNE = re.compile(r"control-pipe|managed_worker|Gateway connection|owner silent|worker lost|timed out", re.I)
+PANNE = re.compile(r"control-pipe|managed_worker|Gateway connection|Gateway inaccessible|owner silent|worker lost|timed out"
+                   r"|exited with code 130|settled interrupted|interrupted", re.I)
 REGROUPER = 15          # secondes : les événements qui arrivent ensemble font un seul réveil
 FILET = 30 * 60         # si des cartes attendent et que personne n'a piloté depuis 30 min, Nestor repasse
 log = logging.getLogger("veilleur")
@@ -54,6 +55,13 @@ def hermes(*args: str, profil: str = "default", delai: int = 120) -> str:
     r = subprocess.run([str(HERMES), "-p", profil, *args], capture_output=True, text=True, encoding="utf-8",
                        errors="replace", env=env, timeout=delai, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     return r.stdout + r.stderr
+
+
+def lancer(*args: str, profil: str = "default"):
+    """Lance une commande Hermes sans l'attendre (« cron run » peut mettre plusieurs minutes à rendre la main)."""
+    env = dict(os.environ, USERDOMAIN=os.environ.get("COMPUTERNAME", ""), PYTHONIOENCODING="utf-8")
+    subprocess.Popen([str(HERMES), "-p", profil, *args], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env,
+                     creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
 
 
 def lire(db: Path, sql: str, params=()) -> list[sqlite3.Row]:
@@ -193,7 +201,7 @@ def boucle():
                 if not ident or pilotage_en_cours(ident):
                     continue                          # Nestor pilote déjà : on le relance dès qu'il a fini
                 noter(en_attente)
-                hermes("cron", "run", ident)
+                lancer("cron", "run", ident)
                 log.info("Nestor réveillé : %s", " | ".join(en_attente))
                 en_attente, premier = [], 0.0
                 dernier_reveil = maintenant
@@ -202,6 +210,7 @@ def boucle():
                 time.sleep(20)                        # laisse au pilotage le temps de démarrer
         except Exception:
             log.exception("Veilleur")
+            dernier_reveil = time.time()              # pas de rafale de réveils après une erreur
             time.sleep(10)
 
 

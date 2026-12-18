@@ -35,10 +35,11 @@ Le portrait complet de chacun : [docs/les-agents.md](docs/les-agents.md).
 ## Ce qu'elle sait faire
 
 - 💬 **Répondre sur Discord** : Mentor répond dans #général sans qu'on le mentionne, chaque agent dans son salon.
-- 🗂️ **Se répartir le travail** sur le tableau de Hermes : Nestor découpe, chacun avance sur ses cartes **en même temps**, dans son coin.
+- 🗂️ **Se répartir le travail** sur le tableau de Hermes : Nestor découpe, chacun avance sur ses cartes **en même temps** (jusqu'à 6 ou 7 à la fois sur les deux PC), dans son coin.
+- 👁️ **Réagir tout de suite** : le Veilleur réveille Nestor dès qu'une idée arrive, qu'une carte bloque ou qu'un agent a fini. Pas d'horaires fixes.
 - 💡 **Transformer les idées en travail** : une idée devient une carte, Nestor l'arbitre à son pilotage, sans attendre le fondateur.
 - 🎙️ **Se réunir en vocal**, avec le fondateur ou en aparté entre agents ([basalte-salle](https://github.com/sfrayan/basalte-salle)).
-- ⏰ **Travailler seule** : rapport du matin, recherche d'offres, gardien du PC, pilotage de Nestor.
+- ⏰ **Travailler seule** : rapport du matin, recherche d'offres, gardien du PC, cartes plantées relancées toutes seules.
 - 🔒 **Demander l'accord** avant ce qui ne se rattrape pas : envoyer, supprimer, installer, changer un réglage.
 
 ## Comment ça marche
@@ -70,6 +71,10 @@ basalte-lab/
 │   ├── ajouter-tokens.ps1  tu y colles les tokens des bots (ils restent sur ton PC)
 │   ├── jobhunter_lire.py   lecture seule de Job Hunter pour les agents
 │   ├── lire_salon.py, presentations.py, latence.py
+│   ├── entretien/          outils toujours en service sur le PC de l'IA
+│   │   ├── veilleur.py         réveille Nestor dès qu'il se passe quelque chose sur le tableau
+│   │   ├── regler-ruche.py     règle Hermes pour que les agents travaillent en même temps
+│   │   └── alleger-agents.py   allège ce que Hermes envoie au modèle à chaque tour
 │   └── da/                 logo, bannière, avatars, portraits
 ├── historique/
 │   ├── v1-employe/         la première version : un seul « employé IA »

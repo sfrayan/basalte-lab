@@ -13,3 +13,5 @@ Quatre profils dans une seule passerelle Hermes : chef, chercheur, rédacteur, �
 
 ## v3 : la Ruche (depuis le 16/12/2026), `ruche/`
 Neuf agents avec chacun son bot Discord, un vrai caractère, des carnets, des réunions vocales, puis l'autonomie, les coins de travail, les idées en cartes et les apartés.
+
+Le 18/12/2026 : plus d'horaires (le Veilleur réveille Nestor au bon moment), plusieurs agents en même temps sur les deux PC, des agents allégés pour répondre plus vite, et une première réunion vocale tenue entre agents, sans le fondateur.

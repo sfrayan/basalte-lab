@@ -34,5 +34,14 @@ La source de tout le reste.
 | `DISCORD_ALLOW_BOTS=mentions` | Un bot ne lit un autre bot que s'il le mentionne (évite les boucles) |
 | `API_SERVER_KEY` | Allume le serveur API de Hermes, utilisé par l'Atelier pour la parole directe |
 
+## Les outils d'entretien (`ruche/entretien/`)
+| Script | Ce qu'il règle |
+|---|---|
+| `regler-ruche.py --places 4 --chef ruche-chef --equipe ruche-equipe` | Le nombre de cartes en cours en même temps (une par agent), le modèle de chaque profil (« chef » pour Nestor et Athéna, « équipe » pour les autres), et le serveur API de Hermes pour l'Atelier. `--voir` montre sans rien changer. |
+| `alleger-agents.py` | Retire les outils que les agents n'utilisent jamais (sauf pour Talos, qui garde son écran), compresse l'historique à 35 % du contexte et garde 12 messages récents. `--voir` montre sans rien changer. |
+| `veilleur.py` | Pas de réglage : il tourne en continu (tâche `Basalte_Veilleur`) et note ce qu'il fait dans `veilleur.log`. |
+
+Les deux premiers font une copie de chaque fichier touché avant de le modifier, et ne redémarrent rien : la passerelle de Hermes prend les réglages à son prochain démarrage.
+
 ## Le modèle
-Chaque profil utilise le modèle réglé dans son `config.yaml` de Hermes, par le relais du contrôleur (`http://127.0.0.1:11500/v1`), avec 65 536 jetons de contexte.
+Chaque profil demande un rôle plutôt qu'un modèle précis : `ruche-chef` ou `ruche-equipe`, par le relais du contrôleur (`http://127.0.0.1:11500/v1`). Le relais choisit la carte. Aujourd'hui, c'est qwen3.5 9B sur llama.cpp, sur les deux PC.
